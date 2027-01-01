@@ -164,20 +164,8 @@ const rows = answers.map(({ code, hashes }) => {
   return { id: hashes[0], row, status, name, mask, revealFrame: null };
 });
 
-const lowercaseTitleWords = new Set(
-  'a an the and but or nor as at by for from in of on per to via with'.split(' '),
-);
-
 function formatCardName(name) {
-  [name] = name.split(' // ', 1);
-  if (/\p{L}/u.test(name.replace(/\p{Script=Latin}/gu, ''))) return name;
-
-  let isFirstWord = true;
-  return name.toLowerCase().replace(/\p{L}[\p{L}\p{M}]*(?:['’][\p{L}\p{M}]+)*/gu, (word) => {
-    const capitalize = isFirstWord || !lowercaseTitleWords.has(word);
-    isFirstWord = false;
-    return capitalize ? word.replace(/^\p{L}/u, (letter) => letter.toUpperCase()) : word;
-  });
+  return name.split(' // ', 1)[0];
 }
 
 const solved = new Map();
