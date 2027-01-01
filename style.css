@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --page-background: #141923;
+  --page-background: hsl(80, 8.82%, 13.33%);
   --surface: #202633;
   --text: #e5e9f0;
   --muted-text: #b9c3d5;
@@ -23,7 +23,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("./img/Elspeth.jpg") center / cover no-repeat;
+  background: var(--quiz-background-image, none) center 10% / cover no-repeat;
   opacity: 0.07;
 }
 
@@ -117,6 +117,77 @@ button:enabled:hover {
 #progress {
   margin: 0 0 0.5rem;
   color: var(--muted-text);
+}
+
+html:has(#emblem-dialog[open]) {
+  overflow: hidden;
+}
+
+#emblem-dialog {
+  width: min(24rem, calc(100vw - 2rem), calc((100dvh - 2rem) * 480 / 669));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+#emblem-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#emblem-dialog::backdrop {
+  background: #000a;
+}
+
+#emblem-speech {
+  position: absolute;
+  top: 25%;
+  left: 67%;
+  padding: 2cqi;
+  border: 2px solid #111;
+  border-radius: 24%;
+  background: white;
+  color: #111;
+  font: italic 800 4.5cqi/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+#emblem-speech:not([hidden]) {
+  display: inline-grid;
+  text-align: left;
+}
+
+#emblem-speech > span {
+  grid-area: 1 / 1;
+}
+
+#emblem-speech > [aria-hidden] {
+  visibility: hidden;
+}
+
+#emblem-speech::before,
+#emblem-speech::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 3px);
+  left: -15%;
+  width: 62%;
+  height: 60%;
+}
+
+#emblem-speech::before {
+  background: #111;
+  clip-path: polygon(62% 0, 100% 0, 0 100%);
+}
+
+#emblem-speech::after {
+  background: white;
+  clip-path: polygon(64% 0, 95% 0, 13% 80%);
 }
 
 #share-dialog {

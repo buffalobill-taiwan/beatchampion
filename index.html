@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beat Sun’s Champion!</title>
+  <title>Three Card Blind Quiz</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./quiz-config.js" defer></script>
   <script src="./answers.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
 <body>
   <main>
-    <h1>Beat Sun’s Champion!</h1>
+    <h1>Three Card Blind Quiz</h1>
     <nav class="page-nav" aria-label="Game information">
       <a href="./rule.html">Rules</a>
       <a href="./note.html">Notes</a>
@@ -29,7 +31,7 @@
           <button type="submit">Check</button>
         </div>
       </form>
-      <p id="feedback" role="status">Try "Barren Glory" and "Laboratory Maniac".</p>
+      <p id="feedback" role="status"></p>
     </section>
     <table id="answers" aria-label="Puzzle answers" hidden>
       <thead>
@@ -45,6 +47,13 @@
       <button type="button" id="share-progress" aria-haspopup="dialog" hidden>Share Progress</button>
       <button type="button" id="reset-progress" hidden>Reset progress</button>
     </div>
+    <dialog id="emblem-dialog" aria-label="Card reaction">
+      <img alt="" width="480" height="669">
+      <span id="emblem-speech" hidden>
+        <span aria-hidden="true">No! No! No!</span>
+        <span id="emblem-speech-text" role="status"></span>
+      </span>
+    </dialog>
     <dialog id="share-dialog" aria-labelledby="share-title">
       <h2 id="share-title">Share Progress</h2>
       <div class="share-tabs" role="tablist" aria-label="Share format">

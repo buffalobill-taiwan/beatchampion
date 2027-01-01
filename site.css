@@ -1,0 +1,8 @@
+:root {
+  --page-background: #141923;
+  --quiz-background-image: url("./img/Elspeth.jpg");
+}
+
+body::before {
+  background-position: center;
+}

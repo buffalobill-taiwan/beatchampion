@@ -1,0 +1,68 @@
+name: Sync shared quiz files
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 4 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-shared-quiz
+  cancel-in-progress: false
+
+jobs:
+  propose-update:
+    if: vars.QUIZ_TEMPLATE_REPO != '' && vars.QUIZ_TEMPLATE_REPO != github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TEMPLATE_REPO: ${{ vars.QUIZ_TEMPLATE_REPO }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Sync the latest published release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TEMPLATE_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]
+          # The template may be public and live in a different organization.
+          tag=$(curl -fsSL "https://api.github.com/repos/$TEMPLATE_REPO/releases/latest" | jq -er '.tag_name')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          template=$(mktemp -d)
+          trap 'rm -rf "$template"' EXIT
+          git clone --quiet --depth 1 --branch "$tag" "https://github.com/$TEMPLATE_REPO.git" "$template"
+          for file in index.html script.js style.css others.html; do
+            cp "$template/$file" "$file"
+          done
+          node --check script.js
+          node --check quiz-config.js
+          node --check answers.js
+          git diff --check
+          git add -- index.html script.js style.css others.html
+          if git diff --cached --quiet; then exit 0; fi
+
+          branch="automation/quiz-sync"
+          ref="refs/heads/$branch"
+          remote_commit=$(git ls-remote --heads origin "$ref" | cut -f1)
+          if [[ -n "$remote_commit" ]]; then
+            git fetch --quiet --no-tags origin "$ref"
+          fi
+          if [[ -z "$remote_commit" ]] || ! git diff --cached --quiet "$remote_commit"; then
+            git switch -c "$branch"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update shared quiz files to $tag"
+            git push --force-with-lease="$ref:$remote_commit" origin "HEAD:$ref"
+          fi
+          pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
+          title="Update shared quiz files to $tag"
+          body="Sync the shared quiz files from $TEMPLATE_REPO release $tag."
+          if [[ -n "$pr" ]]; then
+            gh pr edit "$pr" --title "$title" --body "$body"
+          else
+            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" --title "$title" --body "$body"
+          fi

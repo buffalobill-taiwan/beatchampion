@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Others | Beat Sun’s Champion!</title>
+  <title>Others | Three Card Blind Quiz</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./quiz-config.js"></script>
 </head>
 <body>
   <main class="info-page">
     <h1>Others</h1>
     <nav class="page-nav" aria-label="Game navigation">
-      <a href="./">Back to the game</a>
+      <a href="./index.html">Back to the game</a>
     </nav>
     <p>Try another Three Card Blind puzzle. In each game, find a third card that wins both on the play and on the draw.</p>
+    <h2><a href="https://buffalobill-taiwan.github.io/beatchampion/">Beat Sun’s Champion!</a></h2>
+    <p>Both players start with two copies of Black Lotus. Your opponent’s third card is Elspeth, Sun’s Champion. Which card will you bring to face her army of Soldiers?</p>
     <h2><a href="https://buffalobill-taiwan.github.io/beatgg/">Beat Gideon &amp; Goblin</a></h2>
     <p>You start with Black Lotus and One with Nothing. Pick a third card that can beat both threats in the opposing deck — Gideon of the Trials and Goblin Chainwhirler.</p>
     <h2><a href="https://buffalobill-taiwan.github.io/beatangel/">Beat Darksteel Angel</a></h2>
@@ -25,6 +29,18 @@
     <p>Your opponent has Black Lotus, Elite Spellbinder, and Solitude. What third card can you pair with Black Lotus and City of Traitors to win both on the play and on the draw?</p>
     <h2><a href="https://markma7373.github.io/beatkruinoutlaw/">Beat Outlaw's Fury</a></h2>
     <p>Your opponent has Black Lotus, Kruin Outlaw, and Fury. What third card can you pair with Black Lotus and Lotus Petal to win both on the play and on the draw?</p>
+    <h2><a href="https://buffalobill-taiwan.github.io/beatslayer/">Beat Storm Slayer</a></h2>
+    <p>Find a third card that defeats the Storm Slayer challenge deck.</p>
   </main>
+  <script>
+    document.title = 'Others | ' + quizConfig.title;
+    for (const link of document.querySelectorAll('h2 > a')) {
+      if (link.href === quizConfig.siteUrl) {
+        const heading = link.parentElement;
+        heading.nextElementSibling.remove();
+        heading.remove();
+      }
+    }
+  </script>
 </body>
 </html>
